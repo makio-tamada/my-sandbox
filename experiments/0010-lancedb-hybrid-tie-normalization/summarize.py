@@ -12,10 +12,11 @@ from statistics import median
 
 
 def read_json(path: pathlib.Path):
+    # 再計測した未圧縮の JSON があればそちらを優先する（古い .gz で集計しないため）
+    if path.exists():
+        return json.loads(path.read_text())
     gz = path.with_name(path.name + ".gz")
-    if gz.exists():
-        return json.loads(gzip.decompress(gz.read_bytes()))
-    return json.loads(path.read_text())
+    return json.loads(gzip.decompress(gz.read_bytes()))
 
 
 def exists(path: pathlib.Path) -> bool:

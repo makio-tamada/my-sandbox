@@ -1,0 +1,4 @@
+lancedb 0.41.0 stdlib: 1300 クエリ, 丸め判定との不一致 {'fts_scores_tied': 0, 'vec_top10_tied': 4, 'vec_top10_n_tied_with_best': 19}, 丸めると同点になる上位10件 4
+lancedb 0.41.0 full: 1300 クエリ, 丸め判定との不一致 {'fts_scores_tied': 0, 'vec_top10_tied': 0, 'vec_top10_n_tied_with_best': 0}, 丸めると同点になる上位10件 0
+lancedb 0.42.1 stdlib: 1300 クエリ, 丸め判定との不一致 {'fts_scores_tied': 0, 'vec_top10_tied': 4, 'vec_top10_n_tied_with_best': 19}, 丸めると同点になる上位10件 4
+lancedb 0.42.1 full: 1300 クエリ, 丸め判定との不一致 {'fts_scores_tied': 0, 'vec_top10_tied': 0, 'vec_top10_n_tied_with_best': 0}, 丸めると同点になる上位10件 0

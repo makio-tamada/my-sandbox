@@ -98,11 +98,12 @@ def main() -> None:
         rec = {
             "set": q["set"],
             "n_fts": len(fts_ids),
-            "fts_scores_tied": len(fts) > 1 and len({round(r["_score"], 6) for r in fts}) == 1,
+            # 同点の判定は丸めずに行う（LanceDB の正規化は max - min == 0 で分岐するため）
+            "fts_scores_tied": len(fts) > 1 and len({r["_score"] for r in fts}) == 1,
             # ベクトル上位 10 件の距離が全件同じ（正規化の範囲が 0 になる）
-            "vec_top10_tied": len({round(d, 6) for d in top10_dist}) == 1,
+            "vec_top10_tied": len(set(top10_dist)) == 1,
             # 上位 10 件のうち 1 位と同じ距離の件数
-            "vec_top10_n_tied_with_best": sum(round(d, 6) == round(top10_dist[0], 6) for d in top10_dist),
+            "vec_top10_n_tied_with_best": sum(d == top10_dist[0] for d in top10_dist),
             "fts_rank": next((i + 1 for i, d in enumerate(fts_ids) if d in q["targets"]), None),
             "vec_rank": next((i + 1 for i, d in enumerate(vec_ids) if d in q["targets"]), None),
             "top": {},

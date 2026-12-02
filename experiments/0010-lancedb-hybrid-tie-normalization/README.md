@@ -29,7 +29,7 @@ for v in 0.42.1 0.41.0; do
 done
 
 # 3. クエリ単位の結果は大きいので圧縮し、表にする（標準ライブラリだけ）
-gzip -9 results/stdlib-*.json results/full-*.json
+gzip -9 -f results/stdlib-*.json results/full-*.json
 python3 summarize.py > results/summary.md
 ```
 
@@ -38,7 +38,8 @@ python3 summarize.py > results/summary.md
 | `repro_minimal.py` | 5 文書で FTS 1 件ヒット時のハイブリッド検索の結果を表示する。出力は `results/repro_minimal.txt` |
 | `make_corpus.py` | Python 3.13 の docstring からコーパスを作り、識別子クエリ（文書頻度 1 / 2）と文章クエリを作る。ベクトルは TF-IDF → SVD(128) → L2 正規化。`data/` はコミットしない |
 | `bench.py` | 1 版について、FTS 単独・ベクトル単独・ハイブリッド 4 通りの上位を全クエリで記録し、レイテンシを測る |
-| `summarize.py` | `results/*.json.gz` から `results/summary.md` を作る |
+| `summarize.py` | `results/*.json`（なければ `*.json.gz`）から `results/summary.md` を作る |
+| `check_ties.py` | 保存済みの同点フラグを丸めない判定と照合する。初版（6 桁に丸めて判定）の結果に対して実行した出力が `results/check_ties.txt`。主コーパスはその後、判定を直した `bench.py` で再計測した |
 
 `results/data_meta_*.json` は手順 1 の `data/*/meta.json` の写し（文書数・ベクトルとクエリのハッシュ）。
 `full` コーパスは実行環境の `dist-packages` に入っているパッケージに依存するので、手元では文書数が変わる。
