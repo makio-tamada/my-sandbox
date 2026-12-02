@@ -13,6 +13,7 @@
 | [0005](0005-python316-uuid-startup.md) | Python 3.16.0a2 の uuid C 実装と起動高速化を 3.15 と実測比較 | python-script | ✅ 完了 | uuid4 は 3.15.2 比 4.4〜4.6倍・uuid7 は 6.9〜7.2倍に高速化(公称15倍/30倍には届かない)。ただし `is_safe` 未指定の UUID を pickle/copy すると SIGSEGV で落ちる。起動は約4%短縮 | #13 | 2026-11-21 |
 | [0006](0006-pydantic-json-memory-regression.md) | pydantic 2.14.4 で model_validate_json のメモリ回帰が解消したか実測する | python-script | ✅ 完了 | 47MBのJSONでピークRSSが2.14.1→2.14.2/2.14.3で+86MB(+15〜19%)、2.14.4では2.14.1より−70MB。Python側の確保量は4版同じで、差はmalloc_trimで返せる領域。from_jsonはメモリ不変だが2.14.2以降約16%遅いまま | #15 | 2026-11-21 |
 | [0007](0007-faiss-116-hnsw-sq-fastscan.md) | faiss 1.16.0 の HNSW シンク除去リンクと IndexSQFastScan を 1.15.1 と CPU で実測比較 | python-script | ✅ 完了 | 10万件×384次元でSQ8総当たりが1.15.1比約2.1倍速(単発p50 6.3→3.0ms)。新IndexSQFastScanは同じ38.4MBでrecall@10 −0.5pt・SQ8の約4倍速(単発1.1ms)。HNSWのシンク除去リンクは単体HNSWのadd()では入らず、明示してもrecallは不変。バッチ計測ではFlatがSQ8より速く見える | #17 | 2026-11-25 |
+| [0010](0010-lancedb-hybrid-tie-normalization.md) | LanceDB 0.42 のハイブリッド検索で、FTS が1件しか当たらない識別子クエリの完全一致文書が上位に戻るかを 0.41 と実測比較 | python-script | ✅ 完了 | 識別子1語クエリ(FTS 1件ヒット)でLinearCombinationのHit@1が92.6%→97.2%、ベクトル上位10外の正解はRecall@10 0%→100%。ただしベクトル側10件が同距離(重複docstring)だと0.42.1でも入らず、normalize="rank"かRRFなら入る。文章クエリとRRFは版で結果不変。レイテンシp50も0.42.1が全条件で短い(29〜53%減、原因は未検証) | #21 | 2026-12-02 |
 
 ## 新しい検証を始める
 
