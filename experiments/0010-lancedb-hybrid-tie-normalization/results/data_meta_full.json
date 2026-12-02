@@ -1,0 +1,15 @@
+{
+  "root": "/usr/local/lib/python3.13",
+  "include_dist": true,
+  "n_docs": 58112,
+  "n_queries": {
+    "ident": 500,
+    "ident2": 300,
+    "sent": 500
+  },
+  "dim": 128,
+  "vocab": 50378,
+  "svd_explained_variance": 0.18530505269970704,
+  "doc_vec_sha256": "e2053b190f9b4e23",
+  "queries_sha256": "6c98efdba52bc032"
+}

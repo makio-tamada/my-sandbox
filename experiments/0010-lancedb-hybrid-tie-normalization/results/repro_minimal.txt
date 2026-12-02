@@ -1,0 +1,10 @@
+lancedb 0.41.0
+FTS: [(2, 1.304)]
+LinearCombination, normalize=score: doc0=0.700, doc4=0.168, doc3=0.000
+LinearCombination, normalize=rank : doc0=0.700, doc4=0.350, doc3=0.000
+RRF                              : doc0=0.016, doc2=0.016, doc4=0.016
+lancedb 0.42.1
+FTS: [(2, 1.304)]
+LinearCombination, normalize=score: doc0=0.700, doc2=0.300, doc4=0.168
+LinearCombination, normalize=rank : doc0=0.700, doc4=0.350, doc2=0.300
+RRF                              : doc0=0.016, doc2=0.016, doc4=0.016
